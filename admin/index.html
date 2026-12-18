@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer"><title>Audience · Nasreddine Abdedaim</title>
+<link href="admin.css" rel="stylesheet"><link rel="icon" href="../assets/na.svg">
+<script defer src="../config.js"></script><script defer src="fflate.js"></script><script defer src="excel.js"></script><script defer src="admin.js"></script>
+</head>
+<body>
+<header><div class="inner"><a class="brand" href="../"><img width="38" height="28" src="../assets/na.svg" alt="NA">Nasreddine Abdedaim</a><span class="sep">/</span><span class="admin">Administration</span>
+<a href="../" class="back">Voir le site ↗</a><button id="exit" hidden>Déconnexion</button></div></header>
+<main>
+<section id="auth" class="card">
+<small>ACCÈS PRIVÉ</small>
+<h1>Audience du portfolio</h1>
+<p id="hint">Connexion au compte propriétaire.</p>
+<form id="login" hidden>
+<label>E-mail<input autocomplete="username" type="email" required maxlength="254" id="email"></label>
+<label>Mot de passe<input type="password" id="password" autocomplete="current-password" required></label>
+<button class="primary">Se connecter</button>
+</form>
+<p id="error" role="alert"></p>
+<a href="?demo=1" class="example">Explorer une démonstration ↗</a>
+</section>
+<section id="dashboard" hidden>
+<div id="sample" hidden><strong>Démonstration</strong> · Données fictives, sans connexion à la base de visites.</div>
+<div class="title"><div><h1>Audience du portfolio</h1><p id="period"></p></div>
+<div class="buttons">
+<div id="filters" role="group" aria-label="Période"><button data-days="7">7 j</button><button data-days="30" aria-pressed="true">30 j</button><button data-days="90">90 j</button></div>
+<button class="primary" id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Exporter Excel</button>
+</div></div>
+<p id="state" role="status"></p>
+<div id="report">
+<div id="kpis"></div>
+<div class="grid">
+<article class="card trend"><div class="row"><h2>Évolution des visites</h2><span class="legend">Visites</span></div>
+<div id="chart"></div><div class="row chartnote"><span id="peak"></span><span id="daily"></span></div></article>
+<article class="card"><h2>Provenance</h2><div class="sources"><div id="donut"></div><div id="origins"></div></div></article>
+<article class="card"><h2>Projets consultés</h2><p>Ouvertures des fiches</p><div id="projects"></div></article>
+<article class="card"><h2>Prises de contact</h2><p>Clics sur les liens et le bouton de copie</p><div id="contacts"></div></article>
+<article class="card"><h2>Appareils</h2><p>Estimation selon la largeur de l’écran</p><div id="devices"></div></article>
+<article class="card"><h2>Pays</h2><p>Pays approximatif si fourni par l’hébergeur</p><div id="countries"></div></article>
+</div>
+<details class="card"><summary>Comment lire ces chiffres ?</summary>
+<p>Une visite correspond à une ouverture de page acceptée. Actualiser la page crée une nouvelle visite. Les visiteurs sont des navigateurs distincts reconnus par un identifiant aléatoire valable 30 jours. Un changement de navigateur ou un renouvellement de l’identifiant peut compter deux fois la même personne.</p>
+<p>Le taux de téléchargement est la part des visites comportant au moins un clic sur le PDF. Un clic ne confirme ni le téléchargement complet ni l’envoi d’un message. Le temps moyen mesure la visibilité de la page, jusqu’à une heure.</p>
+<p>Seuls les visiteurs ayant accepté la mesure sont comptés. Les refus, bloqueurs et interruptions de connexion peuvent réduire les chiffres. Les robots et les ouvertures répétées peuvent les augmenter.</p>
+</details>
+</div></section>
+</main>
+</body></html>

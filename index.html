@@ -1,260 +1,307 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-    <title>Nasreddine Abdedaim</title>
-        <meta name="description" content="Élève ingénieur en 3ème année de génie industriel à l'ESITH – Supply Chain, Qualité, Data & ERP. Recherche d'un stage PFE de 6 mois.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nasreddine Abdedaim | Génie industriel &amp; Data · Stage PFE</title>
+  <meta name="description" content="Élève ingénieur à l’ESITH Casablanca, je recherche un PFE de 4 à 6 mois en génie industriel, supply chain ou data. Découvrez mes stages chez CIB et OCP et mes projets Python, Power BI et Odoo.">
+  <meta name="theme-color" content="#080e19">
+  <meta property="og:title" content="Nasreddine Abdedaim · Génie industriel &amp; Data">
+  <meta property="og:description" content="Recherche de stage PFE de 4 à 6 mois au Maroc. Expériences, projets et CV.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://abdedaimnasreddine.github.io/cv-site-Nasreddine.Abdedaim/photo.jpg">
+  <link rel="icon" href="assets/na.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="analytics.js"></script>
 </head>
 <body>
-
-    <div class="progress" aria-hidden="true"></div>
-
-    <nav class="nav" aria-label="Navigation principale">
-        <div class="nav-inner">
-            <a class="monogram" href="#top">N<span>.</span>Abdedaim</a>
-            <div class="nav-links">
-                <a href="#profil">Profil</a>
-                <a href="#parcours">Parcours</a>
-                <a href="#competences">Compétences</a>
-                <a href="#projets">Projets</a>
-                <a href="#formation">Formation</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <button class="theme-btn" type="button" aria-label="Changer de thème (clair / sombre)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <header class="hero" id="top">
-        <div class="wrap hero-grid">
-            <div>
-                <p class="hello">Bonjour, je suis</p>
-                <h1 class="name">
-                    <span class="line"><span>Nasreddine</span></span>
-                    <span class="line"><span>Abdedaim</span></span>
-                </h1>
-                <svg class="swoosh" viewBox="0 0 520 46" aria-hidden="true"><path d="M8 36 C 140 6, 330 2, 512 22"/></svg>
-                <p class="role">
-                    Futur ingénieur en génie industriel,
-                    <span class="rotator" aria-live="polite">
-                        <span class="on">Supply Chain</span>
-                        <span>Qualité</span>
-                        <span>Data &amp; BI</span>
-                        <span>ERP</span>
-                        <span>Achats</span>
-                    </span>
-                </p>
-                <p class="meta">Élève ingénieur en 3ème année à l'ESITH, Casablanca. Je recherche un stage de fin d'études de 6 mois.</p>
-                <div class="actions">
-                    <button class="btn btn-lime" type="button" data-copy="abdedaimnasreddine1@gmail.com" data-label="E-mail" data-note="copyNote">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                        Copier mon e-mail
-                    </button>
-                    <a class="btn btn-ghost" href="#contact">Voir mes coordonnées</a>
-                </div>
-                <span class="copy-note" id="copyNote" role="status"></span>
-            </div>
-
-            <div class="portrait">
-                <div class="ring" aria-hidden="true"></div>
-                <div class="disc">
-                    NA
-                    <img alt="Photo de Nasreddine Abdedaim" fetchpriority="high" src="photo.jpg" width="440" height="440">
-                </div>
-                <div class="badge"><i aria-hidden="true"></i>Disponible pour un PFE</div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Chiffres clés -->
-    <div class="wrap facts">
-        <div class="facts-row">
-            <div class="fact"><b data-count="2">2</b><span>stages en industrie</span></div>
-            <div class="fact"><b data-count="2">2</b><span>ERP pratiqués (SAP, Odoo)</span></div>
-            <div class="fact"><b data-count="4">4</b><span>certifications</span></div>
-            <div class="fact"><b data-count="4">4</b><span>langues</span></div>
-        </div>
+  <a href="#contenu" class="skip">Aller au contenu</a>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.6 8v10.5H8V9Zm1.7-5.2a1.94 1.94 0 1 0 0 3.88 1.94 1.94 0 1 0 0-3.88ZM10 9v10.5h3.3v-5.3c0-1.5.4-2.6 2-2.6 1.55 0 1.7 1.35 1.7 2.7v5.2h3.3v-5.9c0-2.8-.6-4.9-3.9-4.9-1.6 0-2.7.9-3.2 1.7V9Z"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#accueil" aria-label="Nasreddine Abdedaim, accueil"><img src="assets/na.svg" width="58" height="32" alt="NA"></a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#accueil" aria-current="location">Accueil</a>
+        <a href="#projets">Projets</a>
+        <a href="#experiences">Expériences</a>
+        <a href="#competences">Compétences</a>
+        <a href="#formation">Formation</a>
+      </nav>
+      <button class="theme" aria-label="Activer le thème clair"><svg><use href="#sun"/></svg></button>
+      <a href="#contact" class="btn contact">Me contacter <svg><use href="#ne"/></svg></a>
+      <button class="toggle" aria-label="Menu de navigation" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
     </div>
-
-    <main class="wrap">
-
-        <!-- Profil -->
-        <section class="section" id="profil">
-            <svg class="tick" viewBox="0 0 64 14" aria-hidden="true"><path d="M3 10 C 20 3, 42 2, 61 6"/></svg>
-            <h2 class="section-title">Profil</h2>
-            <p class="profile-text">Élève ingénieur en génie industriel (Business &amp; Data Management), j'ai travaillé en <strong>service qualité</strong> chez CIB et en <strong>gestion des stocks et des approvisionnements</strong> chez OCP. Mon profil réunit supply chain, achats, qualité, analyse de données (Power BI, Python) et ERP (SAP, Odoo), avec une pratique du suivi des KPI, du reporting et de la conduite de projets. Rigoureux, organisé et curieux, je suis à l'aise avec différents interlocuteurs.</p>
-        </section>
-
-        <!-- Parcours -->
-        <section class="section" id="parcours">
-            <svg class="tick" viewBox="0 0 64 14" aria-hidden="true"><path d="M3 10 C 20 3, 42 2, 61 6"/></svg>
-            <h2 class="section-title">Expériences</h2>
-            <p class="lead">Deux stages en milieu industriel, entre qualité et flux logistiques.</p>
-            <div class="flow" id="flow">
-                <div class="fill" aria-hidden="true"></div>
-                <article class="stop">
-                    <div class="node" aria-hidden="true"></div>
-                    <div class="stop-head">
-                        <h3>Stagiaire PFA – Service Qualité &amp; Suivi des stocks</h3>
-                        <span class="when">2026</span>
-                    </div>
-                    <p class="org">Compagnie Industrielle de Bonneterie (CIB)</p>
-                    <ul>
-                        <li>Participation à la démarche qualité et au contrôle qualité des produits finis et en cours de production.</li>
-                        <li>Analyse des non-conformités et proposition d'actions correctives et préventives.</li>
-                        <li>Suivi et exploitation des indicateurs qualité et stocks (KPI) dans une logique d'amélioration continue.</li>
-                        <li>Suivi des flux de stocks (matières premières, produits finis) et contrôle des écarts ; application des procédures internes.</li>
-                    </ul>
-                </article>
-                <article class="stop">
-                    <div class="node" aria-hidden="true"></div>
-                    <div class="stop-head">
-                        <h3>Stagiaire – Gestion des stocks &amp; Approvisionnements</h3>
-                        <span class="when">2025</span>
-                    </div>
-                    <p class="org">OCP – Phosboucraa</p>
-                    <ul>
-                        <li>Gestion des stocks sur ERP et Excel avancé : suivi des mouvements, niveaux de stock et contrôle des écarts.</li>
-                        <li>Suivi des commandes fournisseurs et des approvisionnements sur le cycle achat – réception.</li>
-                        <li>Analyse des niveaux de stock et propositions d'optimisation des approvisionnements.</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <!-- Compétences -->
-        <section class="section" id="competences">
-            <svg class="tick" viewBox="0 0 64 14" aria-hidden="true"><path d="M3 10 C 20 3, 42 2, 61 6"/></svg>
-            <h2 class="section-title">Compétences</h2>
-            <p class="lead">Choisissez un domaine pour voir le détail.</p>
-            <div class="skills">
-                <div class="tabs" role="tablist" aria-label="Domaines de compétences">
-                    <button class="tab" role="tab" aria-selected="true" data-key="sc">Supply Chain &amp; Achats <small>5</small></button>
-                    <button class="tab" role="tab" aria-selected="false" data-key="q">Qualité <small>6</small></button>
-                    <button class="tab" role="tab" aria-selected="false" data-key="data">Data &amp; BI <small>6</small></button>
-                    <button class="tab" role="tab" aria-selected="false" data-key="erp">ERP <small>5</small></button>
-                    <button class="tab" role="tab" aria-selected="false" data-key="pm">Gestion de projet <small>4</small></button>
-                    <button class="tab" role="tab" aria-selected="false" data-key="soft">Outils &amp; Savoir-être <small>7</small></button>
-                </div>
-                <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
-            </div>
-        </section>
-
-        <!-- Projets -->
-        <section class="section" id="projets">
-            <svg class="tick" viewBox="0 0 64 14" aria-hidden="true"><path d="M3 10 C 20 3, 42 2, 61 6"/></svg>
-            <h2 class="section-title">Projets académiques</h2>
-            <p class="lead">Réalisés à l'ESITH.</p>
-            <div class="projects">
-                <article class="project dark">
-                    <span class="tag">ERP Odoo</span>
-                    <h3>Mise en pratique d'Odoo sur le cycle achats &amp; stocks</h3>
-                    <p>Paramétrage d'Odoo (articles, fournisseurs, entrepôts) et simulation complète du flux achat.</p>
-                    <div class="steps" aria-label="Flux simulé">
-                        <span>Commande</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                        <span>Réception</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                        <span>Mise à jour des stocks</span>
-                    </div>
-                </article>
-                <article class="project light">
-                    <span class="tag">Marketing</span>
-                    <h3>Lancement produit : BIMO et DEEPAL Maroc</h3>
-                    <p>Étude de marché, ciblage, positionnement, plan de communication et budget pour deux campagnes.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Formation -->
-        <section class="section" id="formation">
-            <svg class="tick" viewBox="0 0 64 14" aria-hidden="true"><path d="M3 10 C 20 3, 42 2, 61 6"/></svg>
-            <h2 class="section-title">Formation</h2>
-            <div style="height:22px"></div>
-            <div class="edu">
-                <div class="edu-item">
-                    <span class="years">2024–2027</span>
-                    <div>
-                        <h3>Cycle d'ingénieur en génie industriel</h3>
-                        <p class="org">ESITH – École Supérieure des Industries du Textile et de l'Habillement, Casablanca</p>
-                        <p>Filière Business &amp; Data Management, 3ème année. Modules clés : achats et sourcing, commerce international, marketing, data et business management.</p>
-                    </div>
-                </div>
-                <div class="edu-item">
-                    <span class="years">2021–2024</span>
-                    <div>
-                        <h3>Classes préparatoires MPSI</h3>
-                        <p class="org">Lycée Lissan Eddine Ibn Alkhatib, Laâyoune</p>
-                        <p>Mathématiques, physique, sciences de l'ingénieur et informatique.</p>
-                    </div>
-                </div>
-            </div>
-
-            <h2 class="section-title" style="font-size:28px;margin-top:56px;margin-bottom:22px;" id="certifications">Certifications</h2>
-            <div class="certs">
-                <div class="cert">
-                    <h3>Certificat Professionnel Microsoft Power BI Data Analyst</h3>
-                    <p class="org">Microsoft / ESITH, Coursera</p>
-                    <p class="state">Parcours ESITH, semestre 3</p>
-                </div>
-                <div class="cert live">
-                    <h3>Principes fondamentaux de la profession SAP</h3>
-                    <p class="org">SAP, Coursera – parcours Consultant en technologies SAP</p>
-                    <p class="state">En cours depuis octobre 2026</p>
-                </div>
-                <div class="cert">
-                    <h3>Data Manipulation with pandas, Time Series Data in Python, Data Visualization with Plotly</h3>
-                    <p class="org">DataCamp</p>
-                    <p class="state">2026</p>
-                </div>
-                <div class="cert">
-                    <h3>Supervised &amp; Unsupervised Learning in Marketing</h3>
-                    <p class="org">O.P. Jindal Global University, Coursera</p>
-                    <p class="state">Février – mars 2026</p>
-                </div>
-            </div>
-
-            <h2 class="section-title" style="font-size:28px;margin-top:56px;margin-bottom:22px;" id="langues">Langues</h2>
-            <div class="langs">
-                <div><div class="lang-head">Arabe <span>C1</span></div><div class="scale" data-level="5"></div></div>
-                <div><div class="lang-head">Français <span>B2</span></div><div class="scale" data-level="4"></div></div>
-                <div><div class="lang-head">Anglais <span>B2</span></div><div class="scale" data-level="4"></div></div>
-                <div><div class="lang-head">Espagnol <span>B1</span></div><div class="scale" data-level="3"></div></div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Contact -->
-    <footer class="contact" id="contact">
-        <div class="wrap">
-            <h2>Construisons votre prochain projet ensemble.</h2>
-            <svg class="swoosh" viewBox="0 0 520 46" aria-hidden="true"><path d="M8 36 C 140 6, 330 2, 512 22"/></svg>
-            <p>Je suis disponible pour un stage de fin d'études de 6 mois en supply chain, qualité, data ou conseil ERP, à Casablanca et partout au Maroc.</p>
-            <div class="contact-lines">
-                <p><span>E-mail</span><b id="mailText">abdedaimnasreddine1@gmail.com</b></p>
-                <p><span>Téléphone</span><b id="telText">+212 646 881 334</b></p>
-                <p><span>Ville</span><b>Casablanca, Maroc</b></p>
-            </div>
-            <div class="actions">
-                <button class="btn btn-lime" type="button" data-copy="abdedaimnasreddine1@gmail.com" data-label="E-mail" data-note="copyNote2">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                    Copier l'e-mail
-                </button>
-                <button class="btn btn-ghost" type="button" data-copy="+212646881334" data-label="Numéro" data-note="copyNote2">Copier le numéro</button>
-            </div>
-            <span class="copy-note" id="copyNote2" role="status"></span>
-            <p class="foot">© 2026 Nasreddine Abdedaim, Casablanca</p>
+  </header>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="wrap intro">
+        <div class="copy">
+          <div class="status"><i></i>Disponible pour un PFE <span>·</span> 4 à 6 mois</div>
+          <h1>Nasreddine <span>Abdedaim</span></h1>
+          <h2>Élève ingénieur en génie industriel</h2>
+          <p>En dernière année à l’ESITH Casablanca, j’ai analysé les pertes de production à la CIB et suivi les approvisionnements chez OCP.</p>
+          <div class="actions">
+            <a class="btn fill" href="assets/CV-Nasreddine-Abdedaim.pdf" download="CV-Nasreddine-Abdedaim.pdf"><svg><use href="#download"/></svg>Télécharger mon CV</a>
+            <a class="btn" href="#projets">Voir mes projets <svg><use href="#down"/></svg></a>
+          </div>
+          <div class="social">
+            <span><svg><use href="#pin"/></svg>Casablanca, Maroc</span>
+            <a href="https://www.linkedin.com/in/nasreddine-abdedaim-958991321/" target="_blank" rel="noopener noreferrer"><svg><use href="#in"/></svg>LinkedIn <svg class="tiny"><use href="#ne"/></svg></a>
+            <a href="mailto:abdedaimnasreddine1@gmail.com"><svg><use href="#mail"/></svg>E-mail</a>
+          </div>
         </div>
-    </footer>
+        <div class="visual">
+          <div class="grid"></div>
+          <svg class="orbits" viewBox="0 0 600 600" aria-hidden="true">
+            <circle cx="300" cy="300" r="273" stroke-dasharray="3 7"/>
+            <circle cx="300" cy="300" r="242"/>
+            <circle cx="300" cy="300" r="211" stroke-dasharray="2 6"/>
+            <circle cx="300" cy="300" r="192" class="halo"/>
+            <path d="M93 174A242 242 0 0 1 217 73M535 242a242 242 0 0 1 0 116M136 450A222 222 0 0 1 87 357" class="glint"/>
+            <g class="nodes"><circle cx="217" cy="73" r="4"/><circle cx="535" cy="358" r="4"/><circle cx="375" cy="38" r="3"/><circle cx="61" cy="343" r="4"/><circle cx="163" cy="139" r="3"/><circle cx="468" cy="172" r="3"/></g>
+          </svg>
+          <svg class="portrait" viewBox="0 114 800 686" role="img" aria-label="Portrait de Nasreddine Abdedaim">
+            <defs><clipPath id="silhouette"><path d="M78 800Q80 730 100 659Q106 607 121 592L139 581Q184 564 230 547L307 518 324 487 329 481 324 433 308 387Q292 395 293 382L294 373Q275 324 290 325L299 326Q290 303 286 268Q284 246 295 223L307 195Q324 166 349 163L383 159 409 155Q434 152 441 163Q456 163 475 180Q495 190 499 232Q517 261 499 316L498 320Q519 312 511 338L504 361 504 379 491 379 478 420 479 475 496 492 504 517Q571 547 690 579Q705 584 712 614L729 707 737 800Z"/></clipPath></defs>
+            <image href="photo.jpg" width="800" height="800" clip-path="url(#silhouette)"/>
+          </svg>
+          <a class="tool bi" href="#analyse"><img src="assets/powerbi.svg" alt="">Power BI</a>
+          <a class="tool py" href="#ia"><img src="assets/python.svg" alt="">Python</a>
+          <a class="tool excel" href="#analyse">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="none"><rect x="9" y="2" width="22" height="28" rx="3" fill="#17955b"/><path fill="#42ca88" d="M20 2h8q3 0 3 3v6H20Z"/><path fill="#087346" d="M9 20h22v7q0 3-3 3H12q-3 0-3-3Z"/><rect x="1" y="8" width="18" height="17" rx="2" fill="#095d3b"/><path d="m7 12 6 9m0-9-6 9" stroke="#fff" stroke-width="2.3"/></svg>Excel
+          </a>
+          <a class="tool sql" href="#analyse">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>SQL
+          </a>
+          <a class="tool quality" href="#resolution">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m17 17 5 5M7 11l3 3 5-6"/></svg>Lean Management
+          </a>
+          <a class="tool ai" href="#ia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10ZM20 1v5m-2.5-2.5h5"/></svg>IA
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="projets">
+      <div class="section-top">
+        <h2>Projets phares<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+          <button aria-pressed="true" data-filter="all">Tous</button>
+          <button aria-pressed="false" data-filter="industrie">Industrie</button>
+          <button aria-pressed="false" data-filter="data">Data &amp; BI</button>
+          <button aria-pressed="false" data-filter="erp">ERP</button>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="project" data-types="industrie data">
+          <div class="art machine" aria-hidden="true">
+            <img src="assets/industrie.jpg" alt="" width="1000" height="667">
+            <svg viewBox="0 0 400 170" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M0 120 28 120 32 107 35 127 38 120 50 120 54 110 56 132 59 95 63 127 67 111 70 120 94 120 98 114 100 120 116 120 119 103 123 145 128 78 131 133 135 112 139 120 160 120 163 116 168 125 171 120 190 120 195 94 198 147 203 60 207 157 211 94 214 135 217 106 221 125 224 120 252 120 255 113 258 126 261 117 265 120 282 120 286 110 290 133 294 84 297 142 301 106 304 123 308 120 334 120 337 113 340 124 344 120 357 120 360 109 365 130 369 92 372 129 375 115 379 120 400 120"/>
+            </svg>
+          </div>
+          <div class="details">
+            <small>IA et maintenance industrielle</small>
+            <h3><button data-open="maintenance">Maintenance prédictive <svg><use href="#ne"/></svg></button></h3>
+            <p>Détecter les pannes d’une fraiseuse simulée à partir de six variables de production.</p>
+            <div class="tags"><span>Python</span><span>Random Forest</span><span>XGBoost</span></div>
+          </div>
+        </article>
+        <article class="project" data-types="data">
+          <div class="art atlas"><img src="assets/atlas.svg" alt="Aperçu illustré des indicateurs de la campagne Maison Atlas" width="760" height="390"></div>
+          <div class="details">
+            <small>Business intelligence</small>
+            <h3><button data-open="atlas">Maison Atlas <svg><use href="#ne"/></svg></button></h3>
+            <p>Comparer deux offres sur 5 060 clients inactifs et identifier celle qui améliore la marge.</p>
+            <div class="tags"><span>Power BI</span><span>DAX</span><span>Test A/B</span></div>
+          </div>
+        </article>
+        <article class="project" data-types="industrie erp">
+          <div class="art warehouse"><img src="assets/logistique.jpg" alt="" width="1000" height="667"><span aria-hidden="true">o<span>doo</span></span></div>
+          <div class="details">
+            <small>Supply chain</small>
+            <h3><button data-open="odoo">Achats et stocks sur Odoo <svg><use href="#ne"/></svg></button></h3>
+            <p>Simuler un cycle d’achat, de la commande fournisseur à la mise à jour des stocks.</p>
+            <div class="tags"><span>Odoo</span><span>ERP</span><span>Approvisionnements</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block split" id="experiences">
+      <h2>Expériences<span>.</span></h2>
+      <div class="timeline">
+        <article>
+          <small>Juillet 2026 · Casablanca</small>
+          <h3>Amélioration de la production</h3>
+          <h4>Compagnie Industrielle de Bonneterie (CIB) · Stage qualité</h4>
+          <p>Dans un atelier de 17 machines circulaires, j’ai mené une démarche de Lean Management pour réduire les non-conformités. Sur sept mois de production, le démarrage et le réglage concentraient <strong>58,5 % des pertes</strong>.</p>
+          <p>J’ai proposé 11 actions, dont des fiches de réglage et un plan de maintenance préventive. J’ai aussi conçu un tableau de bord Excel et Power BI pour suivre l’objectif de passage de 0,97 % à moins de 0,65 % de non-conformités.</p>
+          <div class="tags"><span>Lean Management</span><span>Pareto</span><span>AMDEC</span><span>SMED</span><span>Power BI</span></div>
+        </article>
+        <article>
+          <small>Juillet 2025 · Laâyoune</small>
+          <h3>Gestion des stocks et approvisionnements</h3>
+          <h4>OCP – Phosboucraa · Stage en logistique</h4>
+          <p>J’ai suivi les mouvements et les niveaux de stock sur ERP et Excel, contrôlé les écarts et assuré le suivi des commandes fournisseurs jusqu’à la réception.</p>
+          <div class="tags"><span>Stocks</span><span>Achats</span><span>ERP</span><span>Excel</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block split" id="competences">
+      <h2>Compétences<span>.</span></h2>
+      <div class="skills">
+        <details open id="resolution">
+          <summary>Résolution de problèmes industriels</summary>
+          <p>À la CIB, j’ai appliqué les principes du Lean Management pour étudier les non-conformités en tricotage. Le diagramme de Pareto a mis en évidence les pertes au démarrage et au réglage des machines.</p>
+          <p>J’ai recherché les causes avec le diagramme d’Ishikawa, puis utilisé l’AMDEC pour hiérarchiser les risques. Parmi les 11 actions proposées figurent la réduction des temps de réglage avec la méthode SMED et la maintenance préventive.</p>
+          <div class="tags"><span>Lean Management</span><span>Pareto</span><span>Ishikawa</span><span>AMDEC</span><span>SMED</span><span>Cartes de contrôle</span></div>
+        </details>
+        <details id="analyse">
+          <summary>Excel avancé, SQL et Power BI</summary>
+          <p>Chez OCP, j’ai utilisé Excel pour suivre les stocks et contrôler les écarts. À la CIB, j’ai conçu un tableau de bord avec des seuils d’alerte sur Excel et Power BI.</p>
+          <p>J’utilise SQL pour filtrer, croiser et regrouper les données, puis Power Query et DAX pour préparer les tableaux de bord et calculer les indicateurs.</p>
+          <div class="tags"><span>Excel avancé</span><span>SQL</span><span>Power Query</span><span>Power BI</span><span>DAX</span></div>
+        </details>
+        <details id="ia">
+          <summary>Intelligence artificielle et Python</summary>
+          <p>Pour détecter les pannes d’une fraiseuse simulée, j’ai comparé plusieurs modèles, dont Random Forest et XGBoost. Le modèle retenu a détecté 58 des 68 pannes du test, avec 7 fausses alertes.</p>
+          <p>Dans un autre projet, j’ai utilisé LightGBM et l’analyse de survie pour estimer la durée de vie restante de composants sur 100 machines, avec une alerte à 48 h.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Random Forest</span><span>XGBoost</span><span>LightGBM</span></div>
+        </details>
+        <details><summary>Supply chain, achats et ERP</summary>
+          <p>Suivre les commandes et les réceptions, contrôler les écarts de stock et paramétrer les articles, fournisseurs et entrepôts dans Odoo.</p>
+          <div class="tags"><span>Odoo</span><span>Excel avancé</span><span>Sourcing</span></div>
+        </details>
+        <details><summary>Marketing et analyse client</summary>
+          <p>Segmenter une clientèle selon ses habitudes d’achat, mesurer l’effet d’une campagne et comparer les offres selon leur rentabilité.</p>
+          <div class="tags"><span>RFM</span><span>k-means</span><span>Tests A/B</span><span>Étude de marché</span></div>
+        </details>
+      </div>
+    </section>
+    <section class="wrap block split" id="formation">
+      <h2>Formation<span>.</span></h2>
+      <div class="education">
+        <article><small>2024 – 2027 · ESITH, Casablanca</small>
+          <h3>Cycle ingénieur en génie industriel</h3>
+          <p>Spécialité Business &amp; Data Management</p>
+        </article>
+        <article><small>2021 – 2024 · Laâyoune</small>
+          <h3>Classes préparatoires MPSI</h3><p>Lycée Lissan Eddine Ibn Alkhatib</p>
+        </article>
+        <article id="certifications"><h3>Certifications</h3><p>Microsoft Power BI Data Analyst · Microsoft / ESITH, Coursera (2026)</p>
+          <p>Manipulation de données avec pandas, séries temporelles et visualisation avec Plotly · DataCamp (2026)</p></article>
+        <article id="langues"><h3>Langues</h3><div class="tags"><span>Arabe · C1</span><span>Français · C1</span><span>Anglais · B2</span><span>Espagnol · B1</span></div></article>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="reach">
+        <div>
+          <div class="status"><i></i>Stage PFE · 4 à 6 mois</div>
+          <h2>Un sujet de PFE<span> ?</span></h2>
+          <p>Je suis basé à Casablanca et mobile partout au Maroc. Parlons de vos besoins en industrie, supply chain ou analyse de données.</p>
+          <a class="btn fill" href="mailto:abdedaimnasreddine1@gmail.com?subject=Proposition%20de%20stage%20PFE%20%E2%80%93%20Nasreddine%20Abdedaim"><svg><use href="#mail"/></svg>Me proposer un PFE</a>
+        </div>
+        <div class="links">
+          <div><a href="mailto:abdedaimnasreddine1@gmail.com">abdedaimnasreddine1@gmail.com</a><button aria-label="Copier l’adresse e-mail" title="Copier l’adresse e-mail" id="copy"><svg><use href="#copy-icon"/></svg></button></div>
+          <a href="tel:+212646881334">+212 646 881 334 <svg><use href="#ne"/></svg></a>
+          <a href="https://www.linkedin.com/in/nasreddine-abdedaim-958991321/" target="_blank" rel="noopener noreferrer">LinkedIn <svg><use href="#ne"/></svg></a>
+          <a href="assets/CV-Nasreddine-Abdedaim.pdf" download="CV-Nasreddine-Abdedaim.pdf">Télécharger mon CV <svg><use href="#download"/></svg></a>
+          <span id="note" role="status"></span>
+        </div>
+      </div>
+      <div class="end"><span>© 2026 Nasreddine Abdedaim</span><button id="manage" hidden>Confidentialité</button><a href="#accueil">Retour en haut ↑</a></div>
+    </div>
+  </footer>
+  <dialog id="maintenance" aria-labelledby="mtitle">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <small>Projet académique · Python</small><h2 id="mtitle">Maintenance prédictive</h2>
+    <p>Comment détecter une panne sans multiplier les fausses alertes ? Sur les 10 000 observations simulées du jeu AI4I 2020, seules 339 correspondent à une panne.</p>
+    <p>J’ai calculé des variables physiques comme la puissance et l’écart de température, puis comparé plusieurs modèles, dont Random Forest et XGBoost.</p>
+    <div class="lab">
+      <h3>Quel seuil d’alerte choisir ?</h3>
+      <div class="choices" role="group" aria-label="Seuil de détection">
+        <button data-level="0" aria-pressed="false">0,45</button><button data-level="1" aria-pressed="true">0,33</button><button data-level="2" aria-pressed="false">0,22</button><button data-level="3" aria-pressed="false">0,05</button>
+      </div>
+      <div class="stats" aria-live="polite"><div><b>58/68</b>Pannes détectées</div><div><b>7</b>Fausses alertes</div><div><b>89,2 %</b>Précision</div></div>
+      <p>Random Forest · Échantillon de test de 2 000 observations.</p>
+    </div>
+    <p><strong>Seuil retenu de 0,33.</strong> En supposant qu’une panne manquée coûte dix fois plus qu’une fausse alerte, le modèle détecte 85,3 % des pannes du test. Ces performances restent à vérifier sur des machines réelles.</p>
+    <details><summary>Extrait du notebook Python</summary>
+      <p>La puissance mécanique et l’écart de température aident à repérer des anomalies qu’une mesure isolée peut masquer.</p>
+      <pre><code>d["power_W"] = d["couple_Nm"] * d["vitesse_rpm"] * 2 * np.pi / 60
+d["delta_T"] = d["temp_process_K"] - d["temp_air_K"]
+d["strain"] = d["usure_min"] * d["couple_Nm"]</code></pre>
+    </details>
+    <a class="dialog-link" href="#contact">Discuter de ce projet ↗</a>
+  </dialog>
+  <dialog id="atlas" aria-labelledby="atitle">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <small>Projet d’équipe · ESITH</small><h2 id="atitle">Maison Atlas</h2>
+    <p>Quelle offre permet de faire revenir les clients inactifs tout en préservant la marge ? Nous avons comparé une remise de 20 % (A) et la livraison offerte avec une sélection personnalisée (B) à un groupe sans message.</p>
+    <p>Après segmentation RFM et k-means, nous avons analysé le test sur 5 060 clients. Le tableau de bord Power BI regroupe 57 mesures DAX en quatre pages.</p>
+    <div class="lab">
+      <h3>Résultats à 30 jours</h3>
+      <div class="choices" role="group" aria-label="Indicateur de campagne"><button data-metric="taux" aria-pressed="true">Taux d’achat</button><button data-metric="marge" aria-pressed="false">Gain de marge</button></div>
+      <div class="chart" aria-live="polite">
+        <div>Offre A <i style="width:92%"></i><b>18,4 %</b></div>
+        <div>Offre B <i style="width:83%"></i><b>16,6 %</b></div>
+        <div>Témoin <i style="width:60.5%"></i><b>12,1 %</b></div>
+      </div>
+      <p id="metricInfo">Part des clients ayant passé au moins une commande.</p>
+    </div>
+    <p><strong>Notre recommandation</strong> est de cibler avec l’offre B les clients joignables par e-mail et inactifs depuis 120 à 269 jours. Seule cette offre améliore significativement la marge face au témoin. Le gain net projeté est de 86 150 MAD par vague.</p>
+    <details><summary>Extrait des mesures DAX</summary>
+      <p>La première mesure compare le taux d’achat de B au témoin en points de pourcentage. La seconde déduit les coûts de la campagne de la marge additionnelle.</p>
+      <pre><code>Effet offre B (points) =
+    100 * ( [Taux d'achat offre B] - [Taux d'achat témoin] )
 
-    <script src="script.js"></script>
+Gain net =
+    [Marge incrémentale totale]
+    - [Coût des messages]
+    - [Coût de création affecté]</code></pre>
+    </details>
+    <a class="dialog-link" href="#contact">Discuter de ce projet ↗</a>
+  </dialog>
+  <dialog id="odoo" aria-labelledby="otitle">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <small>Projet académique · ESITH</small><h2 id="otitle">Achats et stocks sur Odoo</h2>
+    <p>Comment vérifier qu’une réception met à jour le bon stock ? J’ai paramétré les articles, les fournisseurs et les entrepôts dans Odoo, puis simulé le cycle d’achat.</p>
+    <div class="lab">
+      <h3>Le cycle d’achat simulé</h3>
+      <ol><li><strong>Commande</strong><br>Choisir le fournisseur, renseigner les articles et les quantités, puis confirmer la commande.</li><li><strong>Réception</strong><br>Contrôler les quantités reçues et valider l’entrée dans l’entrepôt.</li><li><strong>Suivi du stock</strong><br>Vérifier les mouvements de stock et le nouveau niveau disponible pour chaque article.</li></ol>
+    </div>
+    <p>Ce scénario reprend le lien entre commandes fournisseurs et mouvements de stock que j’ai suivi en stage chez OCP.</p>
+    <a class="dialog-link" href="#contact">Discuter de ce projet ↗</a>
+  </dialog>
+  <aside id="consent" hidden aria-label="Mesure d’audience">
+    <p>Acceptez-vous la mesure des visites et des clics pour m’aider à améliorer ce portfolio ? <button id="more">En savoir plus</button></p>
+    <div><button data-choice="no">Refuser</button><button data-choice="yes">Accepter</button></div>
+  </aside>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <h2 id="privacy-title">Mesure d’audience</h2>
+    <p role="status"></p>
+    <p>Avec votre accord, je mesure les pages ouvertes, le temps visible, les projets consultés et les clics sur le CV et les contacts. Je relève la provenance par catégorie, le format d’écran et, si disponible, le pays approximatif.</p>
+    <p>Votre choix et, en cas d’accord, un identifiant aléatoire sont conservés dans votre navigateur pendant 30 jours. La base Supabase conserve les visites pendant 90 jours, avec une empreinte de cet identifiant. Elle ne contient ni adresse IP ni URL de provenance complète. Les hébergeurs peuvent traiter l’adresse IP dans leurs journaux techniques.</p>
+    <p>Vous pouvez retirer votre accord pour les prochaines mesures via « Confidentialité » en bas de page. Le refus ne limite aucune fonction du site. <a class="dialog-link" href="mailto:abdedaimnasreddine1@gmail.com">Me contacter</a></p>
+    <div><button data-choice="no">Refuser</button><button data-choice="yes">Accepter</button></div>
+  </dialog>
 </body>
 </html>

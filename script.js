@@ -1,106 +1,134 @@
-(function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var root = document.documentElement;
+const nav = document.querySelector('nav');
+const toggle = document.querySelector('.toggle');
+function menu(open) {
+  nav.classList.toggle('visible', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.querySelector('use').setAttribute('href', open ? '#close' : '#menu');
+}
+toggle.addEventListener('click', () => menu(!nav.classList.contains('visible')));
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) menu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('visible')) {
+    menu(false);
+    toggle.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('header')) menu(false);
+});
+const links = [...nav.querySelectorAll('a'), document.querySelector('.contact')];
+const sections = links.map(link => document.querySelector(link.hash));
+let last;
+function highlight() {
+  let index = sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight * .31);
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) index = links.length - 1;
+  if (index === last) return;
+  links.forEach((link,i) => i === index ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+  last = index;
+}
+window.addEventListener('scroll', highlight, {passive:true});
+window.addEventListener('resize', highlight);
+highlight();
 
-    /* Thème clair / sombre */
-    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-    document.querySelector('.theme-btn').addEventListener('click', function () {
-        var dark = root.getAttribute('data-theme') === 'dark' ||
-            (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        var next = dark ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
+function select(button) {
+  button.parentElement.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', el === button));
+}
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    select(button);
+    const key = button.dataset.filter;
+    document.querySelectorAll('.project').forEach(card => {
+      card.hidden = key !== 'all' && !card.dataset.types.split(' ').includes(key);
     });
-
-    /* Mots qui défilent dans le hero */
-    var words = document.querySelectorAll('.rotator span'), w = 0;
-    var rot = document.querySelector('.rotator');
-    function sizeRot() { var m = 0; words.forEach(function (x) { m = Math.max(m, x.offsetWidth); }); rot.style.width = m + 'px'; }
-    sizeRot(); if (document.fonts) document.fonts.ready.then(sizeRot);
-    if (!reduce && words.length > 1) {
-        setInterval(function () {
-            var cur = words[w]; w = (w + 1) % words.length; var nxt = words[w];
-            cur.classList.remove('on'); cur.classList.add('off');
-            nxt.classList.remove('off'); nxt.classList.add('on');
-            setTimeout(function () { cur.classList.remove('off'); }, 520);
-        }, 2200);
-    }
-
-    /* Copier l'e-mail ou le numéro */
-    document.querySelectorAll('[data-copy]').forEach(function (b) {
-        b.addEventListener('click', function () {
-            var val = b.dataset.copy, note = document.getElementById(b.dataset.note);
-            var say = function (msg) { note.textContent = msg; setTimeout(function () { note.textContent = ''; }, 4000); };
-            var fallback = function () { say(b.dataset.label + ' : ' + val + ' (sélectionnez et copiez ce texte)'); };
-            try {
-                navigator.clipboard.writeText(val).then(function () { say(b.dataset.label + ' copié : ' + val); }, fallback);
-            } catch (e) { fallback(); }
-        });
+    highlight();
+  });
+});
+document.querySelectorAll('[data-open]').forEach(button => {
+  button.addEventListener('click', () => {
+    const dialog = document.getElementById(button.dataset.open);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+});
+document.querySelectorAll('dialog:not(#privacy)').forEach(dialog => {
+  dialog.querySelector('.close').onclick = dialog.querySelector('a').onclick = () => dialog.close();
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+});
+// Test AI4I 2020, 68 pannes. Seuils observés dans le notebook, sans interpolation.
+const scores = [
+  ['56/68','4','93,3 %'], ['58/68','7','89,2 %'],
+  ['58/68','10','85,3 %'], ['64/68','135','32,2 %']
+];
+document.querySelectorAll('[data-level]').forEach(button => {
+  button.onclick = () => {
+    select(button);
+    document.querySelectorAll('.stats b').forEach((b,i) => b.textContent = scores[button.dataset.level][i]);
+  };
+});
+document.querySelectorAll('[data-metric]').forEach(button => {
+  button.onclick = () => {
+    select(button);
+    const margin = button.dataset.metric === 'marge';
+    const values = margin ? [6.9,21.6,0] : [18.4,16.6,12.1];
+    document.querySelectorAll('.chart div').forEach((row,i) => {
+      row.querySelector('i').style.width = values[i] / (margin ? 24 : 20) * 100 + '%';
+      row.querySelector('b').textContent = values[i].toLocaleString('fr-FR') + (margin ? ' MAD' : ' %');
     });
+    document.getElementById('metricInfo').textContent = margin
+      ? 'Marge supplémentaire par client par rapport au groupe témoin. Le gain de l’offre A n’est pas statistiquement significatif.'
+      : 'Part des clients ayant passé au moins une commande.';
+  };
+});
+const copy = document.getElementById('copy');
+let timer;
+copy.onclick = async () => {
+  const address = copy.previousElementSibling;
+  const note = document.getElementById('note');
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    note.textContent = 'Adresse e-mail copiée.';
+  } catch {
+    window.getSelection().selectAllChildren(address);
+    note.textContent = 'Adresse sélectionnée. Utilisez la commande Copier.';
+  }
+  clearTimeout(timer);
+  timer = setTimeout(() => note.textContent = '', 4000);
+};
 
-    /* Compétences : onglets */
-    var data = {
-        sc: ['Supply Chain & Achats', 'Ce que j\'ai pratiqué chez OCP et étudié en modules achats et sourcing.',
-            ['Gestion des stocks', 'Approvisionnement', 'Procure-to-Pay', 'Sourcing', 'Prévision de la demande']],
-        q: ['Qualité & Amélioration continue', 'Ce que j\'ai mis en œuvre au service qualité de CIB.',
-            ['Contrôle qualité', 'Non-conformités', 'Actions correctives (CAPA)', 'KPI', 'PDCA', 'ISO 9001 (notions)']],
-        data: ['Data & Business Intelligence', 'Pour transformer des données en tableaux de bord et en décisions.',
-            ['Power BI', 'Power Query', 'DAX', 'Python (pandas)', 'Séries temporelles', 'Machine Learning']],
-        erp: ['ERP', 'Du paramétrage à l\'analyse des processus métier.',
-            ['SAP (fondamentaux)', 'Odoo Achats', 'Odoo Inventaire', 'Odoo Ventes', 'Analyse des processus']],
-        pm: ['Gestion de projet', 'Pour planifier, suivre et rendre compte.',
-            ['Planification (Gantt, jalons)', 'Suivi des actions', 'Budgétisation', 'Reporting']],
-        soft: ['Outils & Savoir-être', 'Au quotidien.',
-            ['Excel avancé', 'PowerPoint', 'Word', 'Rigueur', 'Esprit de synthèse', 'Autonomie', 'Travail en équipe']]
-    };
-    var panel = document.getElementById('panel'), tabs = document.querySelectorAll('.tab');
-    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-    function show(key, animate) {
-        var d = data[key];
-        panel.classList.remove('animate'); void panel.offsetWidth;
-        panel.innerHTML = '<h3>' + esc(d[0]) + '</h3><p>' + esc(d[1]) + '</p><div class="chips">' +
-            d[2].map(function (c, i) { return '<span class="chip" style="animation-delay:' + (i * 50) + 'ms">' + esc(c) + '</span>'; }).join('') + '</div>';
-        if (animate) panel.classList.add('animate');
-        tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.key === key ? 'true' : 'false'); });
-    }
-    tabs.forEach(function (t, i) {
-        t.addEventListener('click', function () { show(t.dataset.key, true); });
-        t.addEventListener('keydown', function (e) {
-            var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-            if (d) { e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.dataset.key, true); }
-        });
-    });
-    show('sc');
+const themeButton = document.querySelector('.theme');
+function setTheme(light) {
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  themeButton.setAttribute('aria-label', light ? 'Activer le thème sombre' : 'Activer le thème clair');
+  themeButton.querySelector('use').setAttribute('href', light ? '#moon' : '#sun');
+  document.querySelector('[name="theme-color"]').content = light ? '#f6f9ff' : '#080e19';
+}
+try { setTheme(localStorage.getItem('theme') === 'light'); } catch { setTheme(false); }
+themeButton.onclick = () => {
+  setTheme(document.documentElement.dataset.theme !== 'light');
+  try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+};
+// Conserver les principaux liens de la précédente version.
+const anchors = { '#profil':'#accueil', '#top':'#accueil', '#parcours':'#experiences' };
+function migrateAnchor() {
+  if (anchors[location.hash]) location.replace(anchors[location.hash]);
+}
+window.addEventListener('hashchange', migrateAnchor);
+migrateAnchor();
 
-    /* Langues : échelle CECRL */
-    document.querySelectorAll('.scale').forEach(function (s) {
-        var lvl = +s.dataset.level;
-        for (var i = 1; i <= 6; i++) { var b = document.createElement('i'); if (i <= lvl) b.className = 'on'; s.appendChild(b); }
-    });
-
-    /* Défilement : barre de progression, nav, ligne de parcours, lien actif */
-    var bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
-    var flow = document.getElementById('flow'), fill = flow.querySelector('.fill'), stops = flow.querySelectorAll('.stop');
-    var links = document.querySelectorAll('.nav-links a');
-    var secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
-    var contact = document.getElementById('contact');
-    function onScroll() {
-        var h = document.documentElement.scrollHeight - innerHeight;
-        bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
-        nav.classList.toggle('solid', scrollY > 40);
-
-        var r = flow.getBoundingClientRect(), mid = innerHeight * 0.6;
-        var p = Math.min(Math.max((mid - r.top) / r.height, 0), 1);
-        fill.style.height = (p * (r.height - 16)) + 'px';
-        stops.forEach(function (s) { s.classList.toggle('reached', s.getBoundingClientRect().top + 14 < mid); });
-
-        var active = -1;
-        secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) active = i; });
-        links.forEach(function (a, i) { a.classList.toggle('active', i === active); });
-
-        if (contact.getBoundingClientRect().top < innerHeight * 0.8) contact.classList.add('seen');
-    }
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
-})();
+// Ouvrir la compétence liée avant que le navigateur fasse défiler la page.
+function openSkill(hash) {
+  const panel = document.getElementById(hash.slice(1));
+  if (panel && panel.matches('.skills details')) panel.open = true;
+}
+document.querySelectorAll('.tool').forEach(link => {
+  link.addEventListener('click', () => openSkill(link.hash));
+});
+window.addEventListener('hashchange', () => openSkill(location.hash));
+openSkill(location.hash);
+document.querySelector('#privacy .close').onclick = () => document.querySelector('#privacy').close();
