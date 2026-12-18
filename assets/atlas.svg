@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="Arial,sans-serif">
+<defs>
+ <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#2d649c"/><stop offset=".5" stop-color="#12284a"/><stop offset="1" stop-color="#071228"/></linearGradient>
+ <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#79ddff"/><stop offset="1" stop-color="#2469fb"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffdf70"/><stop offset="1" stop-color="#ff9e22"/></linearGradient>
+</defs>
+<rect width="760" height="390" fill="url(#bg)"/>
+<g transform="translate(25,28) rotate(-4,370,180)" fill="#f7fbff">
+ <rect width="715" height="401" rx="17" fill="#0b172f" stroke="#6996cc" stroke-width="2"/>
+ <g transform="translate(24,14)">
+ <rect x="18" width="14" height="36" rx="2" fill="#f1b81f"/><rect x="9" y="8" width="14" height="28" rx="2" fill="#ffcb23"/><rect y="16" width="14" height="20" rx="2" fill="#ffe572"/></g>
+ <text x="73" y="42" font-size="23" font-weight="bold">Maison Atlas</text><text x="682" y="40" font-size="17" text-anchor="end" fill="#aecefc">Performance de la campagne</text>
+ <g fill="#132542" stroke="#2c4569">
+  <rect x="24" y="68" width="210" height="84" rx="9"/><rect x="250" y="68" width="210" height="84" rx="9"/><rect x="476" y="68" width="214" height="84" rx="9"/>
+  <rect x="24" y="168" width="385" height="215" rx="9"/><rect x="426" y="168" width="264" height="215" rx="9"/>
+ </g>
+ <g font-size="16" fill="#cdddfe"><text x="43" y="96">Clients du test</text><text x="269" y="96">Taux d’achat · B</text><text x="495" y="96">Marge / client · B vs témoin</text></g>
+ <g font-weight="bold" font-size="32"><text x="43" y="134">5 060</text><text x="269" y="134" fill="#72d6ff">16,6 %</text><text x="495" y="134" fill="#ffcd45">+21,6 MAD</text></g>
+ <g font-size="17"><text x="45" y="199">Taux d’achat à 30 jours</text><text x="444" y="199">Répartition du test</text></g>
+ <path d="M49 236H385M49 270H385M49 304H385M49 338H385" fill="none" stroke="#2f4666"/>
+ <rect x="82" y="227" width="53" height="111" rx="4" fill="url(#bar)"/><rect x="191" y="238" width="53" height="100" rx="4" fill="url(#gold)"/><rect x="300" y="265" width="53" height="73" rx="4" fill="#7e92bc"/>
+ <g font-size="15" text-anchor="middle"><text x="109" y="360">Offre A</text><text x="218" y="360">Offre B</text><text x="327" y="360">Témoin</text></g>
+ <g fill="none" stroke-width="23" transform="rotate(-90,517,286)">
+  <circle cx="517" cy="286" r="55" stroke="#7e92bc"/><circle cx="517" cy="286" r="55" stroke="#ffca37" stroke-dasharray="276 346"/><circle cx="517" cy="286" r="55" stroke="#4696ff" stroke-dasharray="138 346"/>
+ </g><g font-size="15"><text x="602" y="258" fill="#76bcff">A · 40 %</text><text x="602" y="289" fill="#ffd056">B · 40 %</text><text x="602" y="320" fill="#b4c4e6">T · 20 %</text></g>
+</g></svg>
